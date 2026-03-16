@@ -1,0 +1,65 @@
+<div class="page-shell">
+  <app-sidebar></app-sidebar>
+  <div class="page-body">
+    <header class="page-header">
+      <h1>Profile</h1>
+      <div class="header-icons">
+        <span class="material-icons">notifications</span>
+        <span class="material-icons">account_circle</span>
+      </div>
+    </header>
+    <div class="page-content" *ngIf="user">
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Profile Information</h2>
+          <span class="material-icons edit-icon">edit</span>
+        </div>
+        <div class="profile-card card">
+          <div class="avatar-col">
+            <div class="avatar-circle">
+              <span class="material-icons">person</span>
+            </div>
+          </div>
+          <div class="fields-col">
+            <div class="field-row">
+              <label>Full Name</label>
+              <input [(ngModel)]="user.name" type="text" class="field-input" placeholder="John Doe" />
+            </div>
+            <div class="field-row">
+              <label>Email Address</label>
+              <input [(ngModel)]="user.email" type="email" class="field-input" placeholder="john@liceo.edu.ph" />
+            </div>
+            <div class="field-row">
+              <label>User Role</label>
+              <input [value]="user.role === 'admin' ? 'Administrator' : 'Student'" readonly class="field-input readonly" />
+            </div>
+            <p class="success-msg" *ngIf="saveMsg">{{ saveMsg }}</p>
+            <button class="btn-save" (click)="saveProfile()">Save Changes</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Security Settings</h2>
+        <div class="security-card card">
+          <div class="field-row">
+            <label>Current Password</label>
+            <input [(ngModel)]="currentPassword" type="password" class="field-input" placeholder="••••••••••" />
+          </div>
+          <div class="field-row">
+            <label>New Password</label>
+            <input [(ngModel)]="newPassword" type="password" class="field-input" placeholder="••••••••" />
+          </div>
+          <p class="success-msg" *ngIf="pwMsg">{{ pwMsg }}</p>
+          <button class="btn-save" (click)="changePassword()">Change Password</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <footer class="status-bar">
+    <span class="dot"></span> Live Queue Updates
+    <span class="dot" style="margin-left:20px"></span> All numbers are served live
+  </footer>
+</div>

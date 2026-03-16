@@ -1,0 +1,25 @@
+<div class="mobile-shell">
+  <div class="top-bar"></div>
+  <div class="logo-area">
+    <div class="logo-mark"><span class="q">Q</span></div>
+  </div>
+  <div class="form-card">
+    <div class="field-wrap">
+      <span class="material-icons field-icon">person</span>
+      <input [(ngModel)]="identifier" type="text" placeholder="Email or Student ID" class="field-input" />
+    </div>
+    <div class="field-wrap">
+      <span class="material-icons field-icon">lock</span>
+      <input [(ngModel)]="password" [type]="showPassword ? 'text' : 'password'" placeholder="Password" class="field-input" />
+      <span class="material-icons eye-icon" (click)="showPassword = !showPassword">
+        {{ showPassword ? 'visibility_off' : 'visibility' }}
+      </span>
+    </div>
+    <p class="error-msg" *ngIf="errorMsg">{{ errorMsg }}</p>
+    <button class="btn-login" (click)="login()">Login</button>
+    <div class="links">
+      <a routerLink="/user/signup" class="link-gold">Create Account</a>
+      <a href="#" class="link-plain">Forgot Password?</a>
+    </div>
+  </div>
+</div>

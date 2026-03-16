@@ -1,0 +1,34 @@
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark"><span class="q">Q</span></div>
+    <span class="logo-text">Liceo Q-jump</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a routerLink="/dashboard"        routerLinkActive="active" class="nav-item">
+      <span class="material-icons">dashboard</span> Dashboard
+    </a>
+    <a routerLink="/queue-management" routerLinkActive="active" class="nav-item">
+      <span class="material-icons">group</span> Queue Management
+    </a>
+    <a routerLink="/queue-history"    routerLinkActive="active" class="nav-item">
+      <span class="material-icons">history</span> Queue History
+    </a>
+    <a routerLink="/profile"          routerLinkActive="active" class="nav-item">
+      <span class="material-icons">person</span> Profile
+    </a>
+    <a routerLink="/about"            routerLinkActive="active" class="nav-item">
+      <span class="material-icons">info</span> About
+    </a>
+  </nav>
+  <div class="sidebar-bottom">
+    <a routerLink="/settings"         routerLinkActive="active" class="nav-item">
+      <span class="material-icons">settings</span> Settings
+    </a>
+    <a routerLink="/queue-management" class="nav-item">
+      <span class="material-icons">manage_accounts</span> User's List
+    </a>
+    <a class="nav-item logout" (click)="logout()">
+      <span class="material-icons">logout</span> Logout
+    </a>
+  </div>
+</aside>

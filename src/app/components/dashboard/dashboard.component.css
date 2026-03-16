@@ -1,0 +1,41 @@
+.page-shell { display: flex; min-height: 100vh; background: var(--bg-light); }
+.page-body { margin-left: 240px; flex: 1; display: flex; flex-direction: column; padding-bottom: 36px; }
+.page-header {
+  background: var(--bg-card); padding: 18px 30px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+.page-header h1 { font-size: 22px; font-weight: 800; }
+.header-icons { display: flex; gap: 16px; }
+.header-icons .material-icons { font-size: 26px; cursor: pointer; }
+.page-content { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 24px 30px; flex: 1; }
+.card { background: var(--bg-card); border-radius: 12px; padding: 24px; }
+.serve-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.serve-label { font-size: 20px; font-weight: 600; }
+.serve-number { font-size: 100px; font-weight: 900; color: var(--gold); line-height: 1; }
+.btn-next {
+  width: 100%; padding: 16px; background: var(--maroon);
+  color: #fff; font-size: 18px; font-weight: 700; border-radius: 8px; transition: background 0.2s;
+}
+.btn-next:hover { background: var(--maroon-dark); }
+.btn-reset {
+  width: 100%; padding: 16px; background: var(--maroon-dark);
+  color: #fff; font-size: 18px; font-weight: 700; border-radius: 8px; transition: background 0.2s;
+}
+.btn-reset:hover { background: #500000; }
+.right-col { display: flex; flex-direction: column; gap: 16px; }
+.card-title { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+hr { border: none; border-top: 1px solid var(--border); margin-bottom: 14px; }
+.info-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 15px; }
+.gold-num { color: var(--gold); font-weight: 800; font-size: 24px; }
+.gold-num.big { font-size: 28px; }
+.history-row { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+.history-row:last-child { border-bottom: none; }
+.hist-num { font-weight: 800; font-size: 18px; }
+.hist-ago { color: var(--text-muted); }
+.status-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; height: 36px;
+  background: #fff; border-top: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 24px; font-size: 13px; gap: 6px; z-index: 50;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); display: inline-block; }

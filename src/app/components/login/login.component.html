@@ -1,0 +1,25 @@
+<div class="login-page">
+  <div class="login-left">
+    <div class="login-form-wrap">
+      <h2>Enter your Username and password</h2>
+      <input [(ngModel)]="email" type="email" placeholder="Email" class="login-input" />
+      <input [(ngModel)]="password" type="password" placeholder="Password" class="login-input" />
+      <p class="error-msg" *ngIf="errorMsg">{{ errorMsg }}</p>
+      <button class="btn-login" (click)="login()">Login</button>
+      <a href="#" class="forgot-link">Forgot Password?</a>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="brand-block">
+      <div class="brand-logo">
+        <span class="logo-q">Q</span>
+      </div>
+      <h1 class="brand-name">Liceo Q-jump</h1>
+      <p class="brand-tagline">Skip the Line. Stay in Time.</p>
+    </div>
+  </div>
+  <div class="login-footer">
+    <span class="dot"></span> Live Queue Updates
+    <span class="dot"></span> All numbers are served live
+  </div>
+</div>

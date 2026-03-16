@@ -1,0 +1,44 @@
+.page-shell { display: flex; min-height: 100vh; background: var(--bg-light); }
+.page-body { margin-left: 240px; flex: 1; display: flex; flex-direction: column; padding-bottom: 36px; }
+.page-header {
+  background: var(--bg-card); padding: 18px 30px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+.page-header h1 { font-size: 22px; font-weight: 800; }
+.header-icons { display: flex; gap: 16px; }
+.header-icons .material-icons { font-size: 26px; cursor: pointer; }
+.page-content { padding: 24px 30px; display: flex; flex-direction: column; gap: 28px; }
+.card { background: var(--bg-card); border-radius: 10px; }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.section-header h2, .section > h2 { font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+.edit-icon { font-size: 22px; cursor: pointer; color: var(--text-medium); }
+.profile-card { display: flex; gap: 28px; padding: 24px; }
+.avatar-col { flex-shrink: 0; }
+.avatar-circle {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: #bbb; display: flex; align-items: center; justify-content: center;
+}
+.avatar-circle .material-icons { font-size: 52px; color: #fff; }
+.fields-col { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.field-row { display: flex; align-items: center; gap: 16px; }
+.field-row label { width: 130px; font-size: 14px; font-weight: 600; flex-shrink: 0; }
+.field-input {
+  flex: 1; padding: 11px 14px; border: 1px solid var(--border);
+  border-radius: 6px; background: #fff; font-size: 14px;
+}
+.field-input.readonly { background: #f8f8f8; color: var(--text-muted); }
+.security-card { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.btn-save {
+  background: var(--maroon); color: #fff; padding: 13px 24px;
+  border-radius: 8px; font-size: 15px; font-weight: 700;
+  align-self: stretch; transition: background 0.2s; margin-top: 4px;
+}
+.btn-save:hover { background: var(--maroon-dark); }
+.success-msg { color: #2a6a2a; font-size: 13px; font-weight: 600; }
+.status-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; height: 36px;
+  background: #fff; border-top: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 24px; font-size: 13px; gap: 6px; z-index: 50;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); display: inline-block; }

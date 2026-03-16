@@ -1,0 +1,47 @@
+<div class="mobile-shell">
+  <header class="top-nav">
+    <div class="nav-logo">
+      <div class="nav-logo-icon"><span class="q">Q</span></div>
+      <span class="nav-brand">Liceo Q-jump</span>
+    </div>
+    <span class="material-icons menu-icon">menu</span>
+  </header>
+
+  <div class="page-body">
+    <h2 class="page-title">My Queue</h2>
+    <hr class="divider" />
+    <div class="main-card">
+      <div class="info-row"><strong>Queue Number:</strong> {{ queueNumber }}</div>
+      <div class="info-row"><strong>Counter:</strong> {{ counter }}</div>
+      <div class="info-row"><strong>Time Joined:</strong> {{ timeJoined }}</div>
+      <div class="info-row status-row">
+        <strong>Status:</strong>
+        <span class="status-badge waiting">● Waiting</span>
+      </div>
+      <hr class="inner-divider" />
+      <div class="history-section">
+        <strong>Queue History:</strong>
+        <div class="history-box">
+          <div class="history-item" *ngFor="let item of history">
+            Queue {{ item.number }}:
+            <span class="status-badge" [ngClass]="getStatusClass(item.status)">
+              ● {{ item.status }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a routerLink="/user/home" class="tab">
+      <span class="material-icons">home</span><span>Home</span>
+    </a>
+    <a routerLink="/user/my-queue" class="tab active">
+      <span class="material-icons">receipt_long</span><span>My Queue</span>
+    </a>
+    <a routerLink="/user/profile" class="tab">
+      <span class="material-icons">person</span><span>Profile</span>
+    </a>
+  </nav>
+</div>

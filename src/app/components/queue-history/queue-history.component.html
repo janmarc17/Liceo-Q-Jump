@@ -1,0 +1,85 @@
+<div class="page-shell">
+  <app-sidebar></app-sidebar>
+  <div class="page-body">
+    <header class="page-header">
+      <h1>Queue History</h1>
+      <div class="header-icons">
+        <span class="material-icons">notifications</span>
+        <span class="material-icons">account_circle</span>
+      </div>
+    </header>
+    <div class="page-content">
+
+      <div class="summary-row">
+        <div class="summary-card card">
+          <div class="summary-label">Total Processed</div>
+          <div class="summary-val">{{ allHistory.length }}</div>
+        </div>
+        <div class="summary-card card">
+          <div class="summary-label">Average Wait Time</div>
+          <div class="summary-val">{{ avgWaitTime }} mins</div>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <div class="filter-bar card">
+        <div class="search-wrap">
+          <span class="material-icons">search</span>
+          <input [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()" placeholder="Search Queue..." class="search-input" />
+        </div>
+        <select [(ngModel)]="locationFilter" (ngModelChange)="applyFilters()" class="filter-select">
+          <option>All Locations</option>
+          <option>Window 1</option><option>Window 2</option>
+          <option>Window 3</option><option>Window 4</option>
+          <option>Window 5</option><option>Window 6</option>
+        </select>
+        <select [(ngModel)]="typeFilter" (ngModelChange)="applyFilters()" class="filter-select">
+          <option>All Types</option>
+          <option>Cashier</option>
+          <option>Registrar</option>
+          <option>Counseling</option>
+        </select>
+      </div>
+
+      <div class="table-wrap card">
+        <table class="queue-table">
+          <thead>
+            <tr>
+              <th>#</th><th>Name</th><th>Queue Type</th>
+              <th>Location</th><th>Time In Queue</th><th>Served At</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let entry of pagedEntries">
+              <td class="num-cell">{{ entry.number }}</td>
+              <td>{{ entry.name }}</td>
+              <td>{{ entry.type }}</td>
+              <td>{{ entry.location }}</td>
+              <td>{{ entry.time }}</td>
+              <td>{{ entry.servedAt || '—' }}</td>
+            </tr>
+            <tr *ngIf="pagedEntries.length === 0">
+              <td colspan="6" class="empty-msg">No history records found.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pagination">
+          <span class="showing-text">{{ showingText }}</span>
+          <div class="page-controls">
+            <button class="page-btn" (click)="prevPage()" [disabled]="currentPage === 1">
+              <span class="material-icons">chevron_left</span>
+            </button>
+            <span class="page-num">{{ currentPage }}</span>
+            <button class="page-btn active" (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <footer class="status-bar">
+    <span class="dot"></span> Live Queue Updates
+    <span class="dot" style="margin-left:20px"></span> All numbers are served live
+  </footer>
+</div>

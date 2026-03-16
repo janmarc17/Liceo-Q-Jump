@@ -1,0 +1,42 @@
+<div class="mobile-shell">
+  <div class="top-bar"></div>
+  <div class="form-card">
+    <div class="card-header">
+      <button class="back-btn" (click)="goBack()">
+        <span class="material-icons">arrow_back</span>
+      </button>
+      <h2>Create Account</h2>
+    </div>
+    <div class="field-wrap">
+      <span class="material-icons field-icon">person</span>
+      <input [(ngModel)]="fullName" type="text" placeholder="Full Name" class="field-input" />
+    </div>
+    <div class="field-wrap">
+      <span class="material-icons field-icon">badge</span>
+      <input [(ngModel)]="studentId" type="text" placeholder="Student ID" class="field-input" />
+    </div>
+    <div class="field-wrap">
+      <span class="material-icons field-icon">mail</span>
+      <input [(ngModel)]="email" type="email" placeholder="Email" class="field-input" />
+    </div>
+    <div class="field-wrap">
+      <span class="material-icons field-icon">lock</span>
+      <input [(ngModel)]="password" [type]="showPassword ? 'text' : 'password'" placeholder="Password" class="field-input" />
+      <span class="material-icons eye-icon" (click)="showPassword = !showPassword">
+        {{ showPassword ? 'visibility_off' : 'visibility' }}
+      </span>
+    </div>
+    <div class="field-wrap">
+      <span class="material-icons field-icon">lock</span>
+      <input [(ngModel)]="confirmPassword" [type]="showConfirm ? 'text' : 'password'" placeholder="Confirm Password" class="field-input" />
+      <span class="material-icons eye-icon" (click)="showConfirm = !showConfirm">
+        {{ showConfirm ? 'visibility_off' : 'visibility' }}
+      </span>
+    </div>
+    <p class="error-msg" *ngIf="errorMsg">{{ errorMsg }}</p>
+    <button class="btn-register" (click)="register()">Create Account</button>
+    <p class="login-link">
+      Already Have an Account? <a routerLink="/user/login" class="link-gold">Login</a>
+    </p>
+  </div>
+</div>

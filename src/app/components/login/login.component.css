@@ -1,0 +1,44 @@
+.login-page {
+  display: flex; height: 100vh; position: relative;
+}
+.login-left {
+  width: 45%; background: var(--maroon);
+  display: flex; align-items: center; justify-content: center;
+}
+.login-form-wrap {
+  width: 320px; display: flex; flex-direction: column; gap: 14px;
+}
+.login-form-wrap h2 {
+  color: var(--white); font-size: 18px; font-weight: 700; margin-bottom: 6px;
+}
+.login-input {
+  width: 100%; padding: 12px 14px; border-radius: 6px;
+  border: none; background: #eee; font-size: 14px;
+}
+.btn-login {
+  background: var(--white); color: var(--maroon);
+  padding: 12px; border-radius: 6px; font-weight: 700;
+  font-size: 15px; transition: background 0.2s;
+}
+.btn-login:hover { background: #f0f0f0; }
+.forgot-link { color: var(--gold-light); text-align: center; font-size: 13px; font-weight: 600; }
+.error-msg { color: #ffcccc; font-size: 12px; }
+.login-right {
+  flex: 1; display: flex; align-items: center; justify-content: center; background: #fff;
+}
+.brand-block { text-align: center; }
+.brand-logo {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: var(--maroon); display: flex; align-items: center;
+  justify-content: center; margin: 0 auto 20px;
+}
+.logo-q { color: var(--gold); font-size: 64px; font-weight: 900; }
+.brand-name { color: var(--maroon); font-size: 36px; font-weight: 800; }
+.brand-tagline { color: var(--gold); font-size: 16px; font-weight: 600; margin-top: 8px; }
+.login-footer {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: 36px; background: #fff; border-top: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 20px;
+  font-size: 13px; gap: 8px;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); display: inline-block; margin-right: 4px; }

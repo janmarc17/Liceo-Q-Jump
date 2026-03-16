@@ -1,0 +1,46 @@
+<div class="page-shell">
+  <app-sidebar></app-sidebar>
+  <div class="page-body">
+    <header class="page-header">
+      <h1>Registrar's Office</h1>
+      <div class="header-icons">
+        <span class="material-icons">notifications</span>
+        <span class="material-icons">account_circle</span>
+      </div>
+    </header>
+    <div class="page-content">
+      <div class="card serve-card">
+        <div class="serve-label">NOW SERVING</div>
+        <div class="serve-number">{{ pad(nowServing) }}</div>
+        <button class="btn-next"  (click)="callNext()">NEXT</button>
+        <button class="btn-reset" (click)="resetQueue()">RESET QUEUE</button>
+      </div>
+      <div class="right-col">
+        <div class="card info-card">
+          <h3 class="card-title">Queue Information</h3>
+          <hr />
+          <div class="info-row">
+            <span>Total in Queue:</span>
+            <span class="gold-num">{{ totalInQueue }}</span>
+          </div>
+          <div class="info-row">
+            <span>Last Issued Number:</span>
+            <span class="gold-num big">{{ lastIssued }}</span>
+          </div>
+        </div>
+        <div class="card history-card">
+          <h3 class="card-title">Recently Served</h3>
+          <hr />
+          <div class="history-row" *ngFor="let item of recentlyServed">
+            <span class="hist-num">{{ item.num }}</span>
+            <span class="hist-ago">{{ item.ago }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="status-bar">
+    <span class="dot"></span> Live Queue Updates
+    <span class="dot" style="margin-left:20px"></span> All numbers are served live
+  </footer>
+</div>

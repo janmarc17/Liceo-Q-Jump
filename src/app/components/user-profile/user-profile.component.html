@@ -1,0 +1,67 @@
+<div class="mobile-shell">
+  <header class="top-nav">
+    <div class="nav-logo">
+      <div class="nav-logo-icon"><span class="q">Q</span></div>
+      <span class="nav-brand">Liceo Q-jump</span>
+    </div>
+    <span class="material-icons menu-icon">menu</span>
+  </header>
+
+  <div class="page-body">
+    <h2 class="page-title">Profile</h2>
+    <hr class="divider" />
+    <div class="profile-card" *ngIf="user">
+      <div class="avatar-header">
+        <div class="avatar-circle">
+          <span class="material-icons avatar-icon">person</span>
+        </div>
+        <h3 class="student-name">{{ user.name }}</h3>
+      </div>
+      <div class="info-section">
+        <div class="info-header">
+          <span>Student Information</span>
+          <a class="edit-link" (click)="toggleEdit()">Edit Information</a>
+        </div>
+        <div class="info-table">
+          <div class="info-cell">
+            <span>Age:</span>
+            <input *ngIf="editMode" [(ngModel)]="user.age" class="edit-input" />
+            <span *ngIf="!editMode">{{ user.age || '—' }}</span>
+          </div>
+          <div class="info-cell">
+            <span>Sex:</span>
+            <input *ngIf="editMode" [(ngModel)]="user.sex" class="edit-input" />
+            <span *ngIf="!editMode">{{ user.sex || '—' }}</span>
+          </div>
+          <div class="info-cell">
+            <span>Student ID:</span>
+            <span>{{ user.studentId || '—' }}</span>
+          </div>
+          <div class="info-cell">
+            <span>Birthday:</span>
+            <input *ngIf="editMode" [(ngModel)]="user.birthday" class="edit-input" type="date" />
+            <span *ngIf="!editMode">{{ user.birthday || '—' }}</span>
+          </div>
+          <div class="info-cell">
+            <span>Course &amp; Year:</span>
+            <input *ngIf="editMode" [(ngModel)]="user.course" class="edit-input" />
+            <span *ngIf="!editMode">{{ user.course || '—' }}</span>
+          </div>
+        </div>
+        <button *ngIf="editMode" class="btn-save" (click)="save()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a routerLink="/user/home" class="tab">
+      <span class="material-icons">home</span><span>Home</span>
+    </a>
+    <a routerLink="/user/my-queue" class="tab">
+      <span class="material-icons">receipt_long</span><span>My Queue</span>
+    </a>
+    <a routerLink="/user/profile" class="tab active">
+      <span class="material-icons">person</span><span>Profile</span>
+    </a>
+  </nav>
+</div>

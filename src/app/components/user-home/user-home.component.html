@@ -1,0 +1,63 @@
+<div class="mobile-shell">
+  <header class="top-nav">
+    <div class="nav-logo">
+      <div class="nav-logo-icon"><span class="q">Q</span></div>
+      <span class="nav-brand">Liceo Q-jump</span>
+    </div>
+    <button class="menu-btn" (click)="toggleMenu()">
+      <span class="material-icons">menu</span>
+    </button>
+  </header>
+
+  <div class="menu-overlay" *ngIf="menuOpen" (click)="menuOpen = false"></div>
+  <div class="slide-menu" [class.open]="menuOpen">
+    <button class="menu-close" (click)="menuOpen = false">
+      <span class="material-icons">arrow_forward</span>
+    </button>
+    <button class="menu-item" (click)="goGuide()">
+      <span class="material-icons">menu_book</span> Guide
+    </button>
+    <button class="menu-item" (click)="goHelp()">
+      <span class="material-icons">help</span> Help
+    </button>
+    <button class="menu-item" (click)="logout()">
+      <span class="material-icons">logout</span> Logout
+    </button>
+  </div>
+
+  <div class="page-body">
+    <h2 class="page-title">Home</h2>
+    <hr class="divider" />
+    <div class="main-card">
+      <div class="section-label">Now Serving:</div>
+      <div class="number-box serving">{{ pad(nowServing) }}</div>
+      <hr class="inner-divider" />
+      <div class="section-label">Your Queue Number:</div>
+      <div class="number-box queue" [class.empty]="!myQueueNumber">
+        <span *ngIf="myQueueNumber">{{ pad(myQueueNumber) }}</span>
+      </div>
+      <div class="stats-row" *ngIf="!myQueueNumber">
+        <p>People Ahead: <strong>{{ peopleAhead }}</strong></p>
+        <p>Estimated Wait Time: <strong>{{ estimatedWait }} minutes</strong></p>
+        <p class="no-queue-msg" *ngIf="totalInQueue === 0">
+          There Are No Queue Numbers Available
+        </p>
+      </div>
+    </div>
+    <button class="btn-action" (click)="myQueueNumber ? viewStatus() : getQueue()">
+      {{ myQueueNumber ? 'VIEW MY QUEUE STATUS' : 'GET QUEUE NUMBER' }}
+    </button>
+  </div>
+
+  <nav class="bottom-nav">
+    <a routerLink="/user/home" class="tab active">
+      <span class="material-icons">home</span><span>Home</span>
+    </a>
+    <a routerLink="/user/my-queue" class="tab">
+      <span class="material-icons">receipt_long</span><span>My Queue</span>
+    </a>
+    <a routerLink="/user/profile" class="tab">
+      <span class="material-icons">person</span><span>Profile</span>
+    </a>
+  </nav>
+</div>

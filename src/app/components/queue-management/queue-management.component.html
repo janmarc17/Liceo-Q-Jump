@@ -1,0 +1,98 @@
+<div class="page-shell">
+  <app-sidebar></app-sidebar>
+  <div class="page-body">
+    <header class="page-header">
+      <h1>Queue Management</h1>
+      <div class="header-icons">
+        <span class="material-icons">notifications</span>
+        <span class="material-icons">account_circle</span>
+      </div>
+    </header>
+    <div class="page-content">
+
+      <div class="stats-row card">
+        <div class="stat-cell border-right">
+          <div class="stat-label">Total Queue</div>
+          <div class="stat-val">{{ allEntries.length }}</div>
+        </div>
+        <div class="stat-cell border-right">
+          <div class="stat-label">Now Serving</div>
+          <div class="stat-num gold">{{ nowServing | number:'3.0-0' }}</div>
+        </div>
+        <div class="stat-cell border-right">
+          <div class="stat-label">Upcoming Number</div>
+          <div class="stat-num gold">{{ upcomingNumber || '—' }}</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">Now Serving Window</div>
+          <div class="stat-num sm">Window A</div>
+        </div>
+      </div>
+
+      <div class="action-bar card">
+        <button class="act-btn" (click)="callNext()">Call Next <span class="material-icons">chevron_right</span></button>
+        <button class="act-btn">Notify <span class="material-icons">chevron_right</span></button>
+        <button class="act-btn">Cancel <span class="material-icons">chevron_right</span></button>
+        <button class="act-btn danger" (click)="endQueue()">End Queue</button>
+      </div>
+
+      <div class="filter-bar card">
+        <div class="search-wrap">
+          <span class="material-icons">search</span>
+          <input [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()" placeholder="Search Queue..." class="search-input" />
+        </div>
+        <select [(ngModel)]="locationFilter" (ngModelChange)="applyFilters()" class="filter-select">
+          <option>All Locations</option>
+          <option>Window 1</option><option>Window 2</option>
+          <option>Window 3</option><option>Window 4</option>
+          <option>Window 5</option><option>Window 6</option>
+        </select>
+        <select [(ngModel)]="typeFilter" (ngModelChange)="applyFilters()" class="filter-select">
+          <option>All Types</option>
+          <option>Cashier</option>
+          <option>Registrar</option>
+          <option>Counseling</option>
+        </select>
+      </div>
+
+      <div class="table-wrap card">
+        <table class="queue-table">
+          <thead>
+            <tr>
+              <th>#</th><th>Name</th><th>Queue Type</th>
+              <th>Location</th><th>Status</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let entry of pagedEntries">
+              <td class="num-cell">{{ entry.number }}</td>
+              <td>{{ entry.name }}</td>
+              <td>{{ entry.type }}</td>
+              <td>{{ entry.location }}</td>
+              <td><span class="status-badge" [ngClass]="statusClass(entry.status)">{{ entry.status }}</span></td>
+              <td><button class="skip-btn" (click)="skip(entry.number)">Skip</button></td>
+            </tr>
+            <tr *ngIf="pagedEntries.length === 0">
+              <td colspan="6" class="empty-msg">No queue entries found.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pagination">
+          <span class="showing-text">{{ showingText }}</span>
+          <div class="page-controls">
+            <button class="page-btn" (click)="prevPage()" [disabled]="currentPage === 1">
+              <span class="material-icons">chevron_left</span>
+            </button>
+            <span class="page-num">{{ currentPage }}</span>
+            <button class="page-btn active" (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <footer class="status-bar">
+    <span class="dot"></span> Live Queue Updates
+    <span class="dot" style="margin-left:20px"></span> All numbers are served live
+  </footer>
+</div>
